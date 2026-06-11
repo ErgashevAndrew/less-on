@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет ученика</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__mark">EN</div>
+        <div>
+          <p class="eyebrow">Учебный портал</p>
+          <h1>Личный кабинет ученика</h1>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Навигация по разделам">
+        <button class="nav__link is-active" data-section="dashboard">Главная</button>
+        <button class="nav__link" data-section="schedule">Расписание</button>
+        <button class="nav__link" data-section="homework">Домашнее задание</button>
+        <button class="nav__link" data-section="dictionary">Словарь</button>
+        <button class="nav__link" data-section="training">Тренировки</button>
+        <button class="nav__link" data-section="progress">Прогресс</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section is-active" id="dashboard">
+        <div class="hero__intro card">
+          <p class="eyebrow">Добро пожаловать</p>
+          <h2 id="studentGreeting">Привет, ученик!</h2>
+          <p class="hero__text" id="heroText">
+            Здесь собраны ближайший урок, домашнее задание, расписание и тренировки слов.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" data-scroll="dictionary">Открыть словарь</button>
+            <button class="btn btn--ghost" data-scroll="training">Начать тренировку</button>
+          </div>
+        </div>
+
+        <div class="hero__stats">
+          <article class="stat card">
+            <span class="stat__label">Ближайший урок</span>
+            <strong class="stat__value" id="nextLessonTopic">Английский язык</strong>
+            <span class="stat__meta" id="nextLessonDatetime">-</span>
+          </article>
+          <article class="stat card">
+            <span class="stat__label">Домашнее задание</span>
+            <strong class="stat__value" id="homeworkPreview">-</strong>
+            <span class="stat__meta">Следи за выполнением в отдельном разделе</span>
+          </article>
+          <article class="stat card">
+            <span class="stat__label">Следующая тема</span>
+            <strong class="stat__value" id="upcomingTopic">-</strong>
+            <span class="stat__meta">По расписанию ближайшего занятия</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="schedule" aria-labelledby="scheduleTitle">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Раздел 1</p>
+            <h2 id="scheduleTitle">Расписание</h2>
+          </div>
+          <p class="section__subtitle">Уроки на неделю с понятными статусами.</p>
+        </div>
+        <div class="card panel">
+          <div class="table-wrap">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Время</th>
+                  <th>Тема урока</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="homework" aria-labelledby="homeworkTitle">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Раздел 2</p>
+            <h2 id="homeworkTitle">Домашнее задание</h2>
+          </div>
+          <p class="section__subtitle">Отмечай выполненные пункты и следи за прогрессом.</p>
+        </div>
+        <div class="grid grid--homework">
+          <article class="card panel homework-overview">
+            <h3>Задание недели</h3>
+            <p id="homeworkText"></p>
+            <div class="progress-bar" aria-hidden="true">
+              <span id="homeworkProgressBar"></span>
+            </div>
+            <p class="progress-caption" id="homeworkProgressText"></p>
+          </article>
+          <article class="card panel">
+            <h3>Список заданий</h3>
+            <div class="checklist" id="homeworkList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="dictionary" aria-labelledby="dictionaryTitle">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Раздел 3</p>
+            <h2 id="dictionaryTitle">Словарь</h2>
+          </div>
+          <p class="section__subtitle">Карточки с транскрипцией, переводом, примером и озвучкой.</p>
+        </div>
+        <div class="dictionary-toolbar card">
+          <span class="pill">20 слов уровня A1-A2</span>
+          <span class="pill">Web Speech API en-US</span>
+          <span class="pill">Красивые карточки</span>
+        </div>
+        <div class="dictionary-grid" id="dictionaryGrid"></div>
+      </section>
+
+      <section class="section" id="training" aria-labelledby="trainingTitle">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Раздел 4</p>
+            <h2 id="trainingTitle">Тренировки</h2>
+          </div>
+          <p class="section__subtitle">Четыре режима для запоминания слов и проверки знаний.</p>
+        </div>
+
+        <div class="training-tabs card" role="tablist" aria-label="Режимы тренировки">
+          <button class="training-tab is-active" data-mode="cards" role="tab">Карточки</button>
+          <button class="training-tab" data-mode="match" role="tab">Соедини пары</button>
+          <button class="training-tab" data-mode="build" role="tab">Собери слово</button>
+          <button class="training-tab" data-mode="audio" role="tab">Послушай и выбери</button>
+        </div>
+
+        <div class="training-stage card panel">
+          <div class="training-mode is-active" id="mode-cards">
+            <div class="mode-head">
+              <div>
+                <p class="eyebrow">Режим 1</p>
+                <h3>Карточки</h3>
+              </div>
+              <div class="mode-actions">
+                <button class="btn btn--ghost btn--small" id="speakCardWord">🔊</button>
+                <button class="btn btn--ghost btn--small" id="nextCardWord">Следующее слово</button>
+              </div>
+            </div>
+            <div class="flip-card" id="flashcard" tabindex="0" aria-label="Карточка со словом">
+              <div class="flip-card__inner" id="flashcardInner">
+                <div class="flip-card__face flip-card__front">
+                  <span class="card-label">English</span>
+                  <h3 id="flashWord">word</h3>
+                  <p id="flashTranscription">[transcription]</p>
+                  <span class="hint">Нажми на карточку, чтобы перевернуть</span>
+                </div>
+                <div class="flip-card__face flip-card__back">
+                  <span class="card-label">Перевод</span>
+                  <h3 id="flashTranslation">перевод</h3>
+                  <p id="flashExample">Пример появится здесь.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mode-controls">
+              <button class="btn btn--success" id="knowWord">Знаю</button>
+              <button class="btn btn--warning" id="repeatWord">Повторить</button>
+            </div>
+          </div>
+
+          <div class="training-mode" id="mode-match">
+            <div class="mode-head">
+              <div>
+                <p class="eyebrow">Режим 2</p>
+                <h3>Соедини слово и перевод</h3>
+              </div>
+              <button class="btn btn--ghost btn--small" id="resetMatch">Новая попытка</button>
+            </div>
+            <p class="mode-note">Сначала выбери английское слово, затем подходящий перевод.</p>
+            <div class="match-board">
+              <div>
+                <h4>Слова</h4>
+                <div class="match-list" id="matchWords"></div>
+              </div>
+              <div>
+                <h4>Переводы</h4>
+                <div class="match-list" id="matchTranslations"></div>
+              </div>
+            </div>
+            <div class="result-box" id="matchResult">Собери все пары, чтобы увидеть результат.</div>
+          </div>
+
+          <div class="training-mode" id="mode-build">
+            <div class="mode-head">
+              <div>
+                <p class="eyebrow">Режим 3</p>
+                <h3>Собери слово по переводу</h3>
+              </div>
+              <div class="mode-actions">
+                <button class="btn btn--ghost btn--small" id="clearBuild">Очистить</button>
+                <button class="btn btn--ghost btn--small" id="checkBuild">Проверить</button>
+              </div>
+            </div>
+            <div class="build-card">
+              <p class="card-label">Перевод</p>
+              <h3 id="buildTranslation">-</h3>
+              <div class="answer-line" id="buildAnswer" aria-live="polite"></div>
+              <div class="letters" id="buildLetters"></div>
+              <div class="result-box" id="buildResult">Выбери буквы, чтобы собрать слово.</div>
+            </div>
+          </div>
+
+          <div class="training-mode" id="mode-audio">
+            <div class="mode-head">
+              <div>
+                <p class="eyebrow">Режим 4</p>
+                <h3>Послушай и выбери</h3>
+              </div>
+              <div class="mode-actions">
+                <button class="btn btn--ghost btn--small" id="playAudioWord">Прослушать слово</button>
+                <button class="btn btn--ghost btn--small" id="nextAudioQuestion">Следующий вопрос</button>
+              </div>
+            </div>
+            <p class="mode-note">Слушай произношение и выбирай правильное слово из четырёх вариантов.</p>
+            <div class="audio-quiz">
+              <div class="audio-quiz__prompt">
+                <span class="card-label">Аудио-вопрос</span>
+                <h3>Нажми "Прослушать слово"</h3>
+              </div>
+              <div class="options" id="audioOptions"></div>
+              <div class="result-box" id="audioResult">После ответа можно перейти к следующему вопросу.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="progress" aria-labelledby="progressTitle">
+        <div class="section__header">
+          <div>
+            <p class="eyebrow">Раздел 5</p>
+            <h2 id="progressTitle">Прогресс ученика</h2>
+          </div>
+          <p class="section__subtitle">Сводка по изученным словам, ответам и точности.</p>
+        </div>
+        <div class="grid grid--progress">
+          <article class="card stat stat--wide">
+            <span class="stat__label">Изучено слов</span>
+            <strong class="stat__value" id="learnedWords">0</strong>
+          </article>
+          <article class="card stat stat--wide">
+            <span class="stat__label">Правильных ответов</span>
+            <strong class="stat__value" id="correctAnswers">0</strong>
+          </article>
+          <article class="card stat stat--wide">
+            <span class="stat__label">Ошибок</span>
+            <strong class="stat__value" id="wrongAnswers">0</strong>
+          </article>
+          <article class="card stat stat--wide">
+            <span class="stat__label">Успешность</span>
+            <strong class="stat__value" id="successRate">0%</strong>
+          </article>
+        </div>
+        <div class="card panel progress-panel">
+          <div>
+            <h3>Сохранение в localStorage</h3>
+            <p>Домашние задания и прогресс сохраняются автоматически, поэтому данные не пропадут после обновления страницы.</p>
+          </div>
+          <button class="btn btn--danger" id="resetProgress">Сбросить прогресс</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
